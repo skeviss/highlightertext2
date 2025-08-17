@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Ιστορική εξέλιξη ηλεκτρονικών υπολογιστών</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 922px;
+      height: 420px;
+      background-color: white;
+      font-family: "Times New Roman", serif;
+      overflow: hidden;
+    }
+    .wrapper {
+      width: 922px;
+      height: 420px;
+      padding: 5px 20px;
+      box-sizing: border-box;
+      position: relative;
+    }
+    .highlighter-toggle {
+      position: absolute;
+      bottom: 10px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      background-color: #fffacd;
+      border: 2px solid #aaa;
+      border-radius: 8px;
+      padding: 3px;
+      cursor: pointer;
+      box-shadow: 0 0 4px rgba(0,0,0,0.4);
+    }
+    .highlighter-toggle.active {
+      background-color: #ffff88;
+      border-color: #333;
+    }
+    .highlighter-toggle img {
+      width: 100%;
+      height: 100%;
+    }
+    h3 {
+      font-size: 26px;
+      text-align: center;
+      color: #F39C12;
+      margin: 6px 0 10px 0;
+    }
+    .content-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .text-content {
+      flex: 1;
+      padding-right: 20px;
+    }
+    .text {
+      font-size: 20px;
+      line-height: 1.8;
+      text-align: justify;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: pre-wrap;
+      box-sizing: border-box;
+      padding-right: 10px;
+    }
+    .image-content img {
+      width: 210px;
+      height: auto;
+      margin:40px auto 0; 
+      border: 1px solid #ddd;
+    }
+    em {
+      font-weight: bold;
+      font-style: italic;
+    }
+    span[style*="background-color"] {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h3>Ιστορική εξέλιξη των ηλεκτρονικών υπολογιστών</h3>
+    <div id="content">
+      <div class="content-wrapper">
+        <div class="text-content">
+          <div class="text">	Πριν από πολλά χρόνια, οι άνθρωποι χρησιμοποιούσαν απλά εργαλεία για να κάνουν υπολογισμούς, όπως o άβακας. Αργότερα, εφευρέθηκαν οι πρώτες μηχανές, όπως η Μηχανή των Αντικυθήρων στην αρχαία Ελλάδα και, πολύ πιο μετά, οι υπολογιστικές μηχανές του 19ου αιώνα.
+	Στη δεκαετία του 1940, εμφανίστηκαν οι πρώτοι ηλεκτρονικοί υπολογιστές. Ήταν τεράστιοι, καταλάμβαναν ολόκληρα δωμάτια και μπορούσαν να κάνουν λίγες μόνο εργασίες, αλλά αποτέλεσαν το ξεκίνημα της ψηφιακής εποχής.
+	Σήμερα, οι υπολογιστές χωράνε στο χέρι μας, όπως τα κινητά και τα tablets, και μας βοηθούν στη δουλειά, στο σχολείο και στο παιχνίδι.          </div>
+        </div>
+        <div class="image-content">
+          <img src="abacus.jpg" alt="Άβακας-Πρώτοι Ηλεκτρονικοί Υπολογιστές">
+ <div class="image-content">
+<img src="new.jpg" alt="Σύγχρονοι Ηλεκτρονικοί Υπολογιστές">
+
+        </div>
+      </div>
+    </div>
+    <div id="toggleHighlighter" class="highlighter-toggle" title="Ενεργοποίηση/Απενεργοποίηση επισήμανσης">
+      <img src="highlighter_icon_final.png" alt="highlighter icon">
+    </div>
+  </div>
+
+  <script>
+    let highlighterOn = false;
+
+    const toggleBtn = document.getElementById("toggleHighlighter");
+    toggleBtn.addEventListener("click", function () {
+      highlighterOn = !highlighterOn;
+      this.classList.toggle("active", highlighterOn);
+    });
+
+    document.addEventListener("mouseup", () => {
+      if (!highlighterOn) return;
+
+      const selection = window.getSelection();
+      if (!selection.rangeCount || selection.isCollapsed) return;
+
+      const range = selection.getRangeAt(0);
+      if (!document.getElementById("content").contains(range.commonAncestorContainer)) return;
+
+      let ancestor = range.commonAncestorContainer;
+      while (ancestor && ancestor !== document.body) {
+        if (ancestor.tagName === "SPAN") return;
+        ancestor = ancestor.parentNode;
+      }
+
+      const span = document.createElement("span");
+      span.style.backgroundColor = "yellow";
+      span.style.borderRadius = "2px";
+      span.style.padding = "0 2px";
+
+      try {
+        const fragment = range.extractContents();
+        span.appendChild(fragment);
+        range.insertNode(span);
+        selection.removeAllRanges();
+      } catch (e) {
+        console.error("Highlight error:", e);
+      }
+    });
+
+    document.getElementById("content").addEventListener("click", function(e) {
+      if (e.target.tagName === "SPAN" && e.target.style.backgroundColor) {
+        const unwrapped = document.createTextNode(e.target.textContent);
+        e.target.parentNode.replaceChild(unwrapped, e.target);
+      }
+    });
+  </script>
+</body>
+</html>
